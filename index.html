@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TactfullyAI - Navigate Delicate Conversations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lato:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #2925F7;
+            --color-secondary: #50F1F8;
+            --color-light: #D4D7EC;
+            --color-bg: #FAFBFD;
+            --color-black: #000000;
+            --color-text-dark: #1a1a1a;
+            --color-text-medium: #333333;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Skip to main content for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-primary);
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Elegant Animated Gradient Blob Background */
+        .animated-blob-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            background: var(--color-bg);
+        }
+
+        .gradient-blob {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 800px;
+            height: 800px;
+            margin-left: -400px;
+            margin-top: -400px;
+            background: linear-gradient(135deg, 
+                rgba(41, 37, 247, 0.15) 0%, 
+                rgba(80, 241, 248, 0.15) 50%, 
+                rgba(212, 215, 236, 0.2) 100%);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            filter: blur(60px);
+            opacity: 0.8;
+            animation: morphBlob 20s ease-in-out infinite, rotateBlob 90s linear infinite, pulseBlob 8s ease-in-out infinite;
+        }
+
+        @keyframes morphBlob {
+            0%, 100% {
+                border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            }
+            25% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+            50% {
+                border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+            }
+            75% {
+                border-radius: 70% 30% 40% 60% / 40% 70% 50% 30%;
+            }
+        }
+
+        @keyframes rotateBlob {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes pulseBlob {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Header with better glassmorphism */
+        header {
+            padding: 30px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250, 251, 253, 0.95);
+            backdrop-filter: blur(20px) saturate(150%);
+            border-bottom: 2px solid rgba(41, 37, 247, 0.1);
+            box-shadow: 0 4px 20px rgba(41, 37, 247, 0.05);
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Abril Fatface', serif;
+            font-size: 28px;
+            color: var(--color-black);
+            text-decoration: none;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--color-text-dark);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a:focus::after {
+            width: 100%;
+        }
+
+        .nav-links a:focus {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        .cta-nav {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white !important;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(41, 37, 247, 0.3);
+        }
+
+        .cta-nav:focus {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 4px;
+        }
+
+        .cta-nav::after {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 0 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease 0.3s backwards;
+            max-width: 900px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Lato', sans-serif;
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            color: var(--color-black);
+            letter-spacing: -0.02em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 22px;
+            color: var(--color-text-dark);
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+            font-weight: 400;
+            animation: fadeInUp 1s ease 0.5s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.4s ease;
+            animation: fadeInUp 1s ease 0.7s backwards;
+            box-shadow: 0 10px 30px rgba(41, 37, 247, 0.25);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(41, 37, 247, 0.4);
+        }
+
+        .cta-button:focus {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 4px;
+        }
+
+        /* Example Section with enhanced glassmorphism */
+        .example-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Abril Fatface', serif;
+            font-size: 48px;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--color-black);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* High contrast glassmorphism */
+        .example-demo {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(30px) saturate(150%);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 
+                0 20px 60px rgba(41, 37, 247, 0.12),
+                0 2px 8px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(41, 37, 247, 0.15);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .example-demo.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .example-scenario {
+            background: linear-gradient(135deg, rgba(41, 37, 247, 0.08), rgba(80, 241, 248, 0.08));
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .example-label {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .example-text {
+            font-size: 18px;
+            color: var(--color-text-dark);
+            line-height: 1.6;
+        }
+
+        .response-options {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .response-card {
+            background: #FFFFFF;
+            padding: 25px;
+            border-radius: 16px;
+            border: 2px solid rgba(41, 37, 247, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .response-card:hover {
+            border-color: var(--color-primary);
+            transform: translateX(5px);
+            box-shadow: 0 8px 24px rgba(41, 37, 247, 0.2);
+        }
+
+        .response-card:focus-within {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(41, 37, 247, 0.2);
+        }
+
+        .response-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .response-text {
+            color: var(--color-text-dark);
+            line-height: 1.7;
+        }
+
+        /* Creative Mode Section */
+        .creative-mode-toggle {
+            max-width: 800px;
+            margin: 60px auto 0;
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(41, 37, 247, 0.05), rgba(80, 241, 248, 0.05));
+            border-radius: 16px;
+            border: 2px dashed rgba(41, 37, 247, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .creative-mode-toggle.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .creative-mode-toggle h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .creative-mode-toggle p {
+            color: var(--color-text-medium);
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .toggle-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .toggle-button:hover {
+            background: var(--color-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .creative-examples {
+            display: none;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(41, 37, 247, 0.1);
+        }
+
+        .creative-examples.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .creative-disclaimer {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: var(--color-text-medium);
+        }
+
+        .creative-disclaimer strong {
+            color: var(--color-text-dark);
+        }
+
+        /* Value Props Section */
+        .value-props {
+            padding: 100px 0;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            position: relative;
+        }
+
+        .props-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .prop-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px) saturate(150%);
+            border-radius: 20px;
+            border: 2px solid rgba(41, 37, 247, 0.12);
+            box-shadow: 
+                0 10px 30px rgba(41, 37, 247, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .prop-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .prop-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(41, 37, 247, 0.3);
+            box-shadow: 0 15px 40px rgba(41, 37, 247, 0.15);
+        }
+
+        .prop-icon {
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        .prop-icon svg {
+            width: 48px;
+            height: 48px;
+            stroke: var(--color-primary);
+            stroke-width: 1.5;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .prop-card:nth-child(2) .prop-icon {
+            animation-delay: 0.5s;
+        }
+
+        .prop-card:nth-child(3) .prop-icon {
+            animation-delay: 1s;
+        }
+
+        .prop-card:nth-child(4) .prop-icon {
+            animation-delay: 1.5s;
+        }
+
+        .prop-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: var(--color-black);
+        }
+
+        .prop-card p {
+            color: var(--color-text-medium);
+            line-height: 1.7;
+        }
+
+        /* Use Cases Section */
+        .use-cases {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .use-cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .use-case-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px) saturate(150%);
+            padding: 35px;
+            border-radius: 16px;
+            border: 2px solid rgba(41, 37, 247, 0.15);
+            box-shadow: 
+                0 8px 24px rgba(41, 37, 247, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .use-case-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .use-case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(41, 37, 247, 0.15);
+            border-color: var(--color-secondary);
+        }
+
+        .use-case-icon {
+            margin-bottom: 15px;
+        }
+
+        .use-case-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--color-primary);
+            stroke-width: 1.5;
+        }
+
+        .use-case-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--color-black);
+        }
+
+        .use-case-card p {
+            color: var(--color-text-medium);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 100px 0;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            position: relative;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.6s ease;
+        }
+
+        .step.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 30px rgba(41, 37, 247, 0.3);
+        }
+
+        .step h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: var(--color-black);
+        }
+
+        .step p {
+            color: var(--color-text-medium);
+            line-height: 1.7;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-box {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(30px) saturate(150%);
+            border: 2px solid rgba(41, 37, 247, 0.2);
+            border-radius: 30px;
+            padding: 80px 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 
+                0 20px 60px rgba(41, 37, 247, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .cta-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cta-box h2 {
+            font-family: 'Lato', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--color-black);
+            letter-spacing: -0.01em;
+        }
+
+        .cta-box p {
+            font-size: 20px;
+            color: var(--color-text-medium);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-top: 2px solid rgba(41, 37, 247, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            font-family: 'Abril Fatface', serif;
+            font-size: 24px;
+            color: var(--color-black);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--color-text-medium);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-links a:focus {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            width: 44px;
+            height: 44px;
+            background: rgba(212, 215, 236, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(41, 37, 247, 0.1);
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            transform: translateY(-3px);
+            border-color: transparent;
+        }
+
+        .social-links a:focus {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 4px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(41, 37, 247, 0.1);
+            color: var(--color-text-medium);
+            font-size: 14px;
+        }
+
+        .footer-bottom a {
+            color: var(--color-text-medium);
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 48px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .example-demo {
+                padding: 30px 20px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .props-grid,
+            .use-cases-grid,
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-box {
+                padding: 50px 30px;
+            }
+
+            .cta-box h2 {
+                font-size: 36px;
+            }
+        }
+
+        /* Reduced motion support for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .example-demo,
+            .prop-card,
+            .use-case-card,
+            .cta-box {
+                border-width: 3px;
+                border-color: var(--color-primary);
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Animated Gradient Blob Background -->
+    <div class="animated-blob-bg">
+        <div class="gradient-blob"></div>
+    </div>
+
+    <header>
+        <div class="container">
+            <nav role="navigation" aria-label="Main navigation">
+                <a href="/" class="logo" aria-label="TactfullyAI Home">Tactfully<span>AI</span></a>
+                <ul class="nav-links">
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#use-cases">Use Cases</a></li>
+                    <li><a href="https://app.tactfully.ai" class="cta-nav">Try It Free</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 id="hero-heading">Navigate Any <span class="gradient-text">Delicate Conversation</span> with Confidence</h1>
+                    <p class="subtitle">AI-powered responses that sound authentically you—whether you're declining your boss's golf invite, celebrating a friend's promotion, or sending condolences. Get 2 perfectly crafted options instantly.</p>
+                    <a href="https://app.tactfully.ai" class="cta-button">Try It Free</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="example-section" aria-labelledby="example-heading">
+            <div class="container">
+                <h2 id="example-heading" class="section-title">See It in Action</h2>
+                <div class="example-demo">
+                    <div class="example-scenario">
+                        <div class="example-label">Your Situation</div>
+                        <p class="example-text">"I need to decline my friend's wedding invitation because I have a work commitment that weekend"</p>
+                    </div>
+                    
+                    <div class="example-label">TactfullyAI generates 2 responses:</div>
+                    <div class="response-options">
+                        <div class="response-card" tabindex="0" role="article" aria-label="Quick and direct response option">
+                            <span class="response-tag">Quick & Direct</span>
+                            <p class="response-text">"Thank you so much for the invitation—it means a lot! Sadly, I have a prior work obligation that weekend. I'll be thinking of you both and can't wait to see the photos. Congratulations!"</p>
+                        </div>
+                        
+                        <div class="response-card" tabindex="0" role="article" aria-label="More context response option">
+                            <span class="response-tag">More Context</span>
+                            <p class="response-text">"I'm so honored to be invited to your special day! Unfortunately, I have a work commitment that weekend that I can't reschedule. I'm truly disappointed to miss it, but I'd love to celebrate with you before or after the wedding. Would you be open to getting together for dinner the week after? Sending all my love!"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Creative Mode Toggle -->
+                <div class="creative-mode-toggle">
+                    <h3>😏 Feeling Playful? Try Creative Mode</h3>
+                    <p>For close friends who get your humor</p>
+                    <button class="toggle-button" onclick="toggleCreativeMode()">Show Me →</button>
+                    
+                    <div class="creative-examples" id="creativeExamples">
+                        <div class="creative-disclaimer">
+                            <strong>⚠️ Creative Mode:</strong> For close friends who get your humor. Use responsibly.
+                        </div>
+                        
+                        <div class="example-label">Same scenario, but make it fun:</div>
+                        <div class="response-options">
+                            <div class="response-card">
+                                <span class="response-tag">Quick & Absurd</span>
+                                <p class="response-text">"I checked my calendar and apparently I'm scheduled to be devoured by my couch that day. It's been marked for months. Rain check on the open bar?"</p>
+                            </div>
+                            
+                            <div class="response-card">
+                                <span class="response-tag">Extended & Ridiculous</span>
+                                <p class="response-text">"I would LOVE to be there, but I'm in the middle of an intense staring contest with my houseplant and we're at a critical juncture. Can't bail on Gerald now—he's counting on me. But seriously, save me some cake and I'll swing by next week to hear all about it and see the photos. You're gonna look amazing! 🌿"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-props" aria-labelledby="value-props-heading">
+            <div class="container">
+                <h2 id="value-props-heading" class="section-title">Why TactfullyAI?</h2>
+                <div class="props-grid">
+                    <div class="prop-card">
+                        <div class="prop-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <h3>Sound Genuine</h3>
+                        <p>Responses that match your voice and feel authentically you, not robotic or generic.</p>
+                    </div>
+                    
+                    <div class="prop-card">
+                        <div class="prop-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+                        </div>
+                        <h3>Preserve Relationships</h3>
+                        <p>Navigate sensitive situations while maintaining trust and respect with people who matter.</p>
+                    </div>
+                    
+                    <div class="prop-card">
+                        <div class="prop-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.513 4.856 13.12 2.17a.5.5 0 0 1 .86.46l-1.377 4.317"/><path d="M15.656 10H20a1 1 0 0 1 .78 1.63l-1.72 1.773"/><path d="M16.273 16.273 10.88 21.83a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14H4a1 1 0 0 1-.78-1.63l4.507-4.643"/><path d="m6.408 9.505 3.964-5.376a.5.5 0 0 1 .86.46l-1.348 4.214a1 1 0 0 0 .951 1.316h5.255a1 1 0 0 1 .78 1.63l-3.736 3.867"/></svg>
+                        </div>
+                        <h3>Save Time & Mental Energy</h3>
+                        <p>Stop agonizing over the perfect wording. Get thoughtful responses in seconds.</p>
+                    </div>
+                    
+                    <div class="prop-card">
+                        <div class="prop-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                        </div>
+                        <h3>Match Your Style</h3>
+                        <p>Choose from multiple tones—professional, casual, brief, or detailed—whatever fits the situation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="use-cases" id="use-cases" aria-labelledby="use-cases-heading">
+            <div class="container">
+                <h2 id="use-cases-heading" class="section-title">When to Use TactfullyAI</h2>
+                <div class="use-cases-grid">
+                    <div class="use-case-card">
+                        <div class="use-case-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m14 14-4 4"/><path d="m10 14 4 4"/></svg>
+                        </div>
+                        <h3>Declining Invitations</h3>
+                        <p>Say no gracefully to family gatherings, friends commitments, meetings, social events, and work events.</p>
+                    </div>
+                    
+                    <div class="use-case-card">
+                        <div class="use-case-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v13"/><path d="M16 12 12 8 8 12"/><circle cx="12" cy="2.5" r=".5" fill="currentColor"/></svg>
+                        </div>
+                        <h3>Missed Event Apology</h3>
+                        <p>Apologize sincerely when you couldn't attend an important event or gathering.</p>
+                    </div>
+                    
+                    <div class="use-case-card">
+                        <div class="use-case-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h0.01"/><path d="M12 4h0.01"/><path d="M17 4h0.01"/></svg>
+                        </div>
+                        <h3>Birthday Message</h3>
+                        <p>Send warm and personalized birthday wishes that feel genuine and thoughtful.</p>
+                    </div>
+                    
+                    <div class="use-case-card">
+                        <div class="use-case-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
+                        </div>
+                        <h3>Condolences</h3>
+                        <p>Express sympathy with compassion and sensitivity during difficult times.</p>
+                    </div>
+                    
+                    <div class="use-case-card">
+                        <div class="use-case-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.16.91-.86 1.54-1.77 1.54h-.75c-.91 0-1.67.7-1.67 1.58 0 .86-.39 1.58-1.25 1.58h-.09c-.86 0-1.52.58-1.49 1.44l.06 2.29"/><path d="M20 2c.6.5 1.2 1.2 1.5 2.5"/><path d="m2 22 7.5-1.5.5.5-1.5 7.5Z"/></svg>
+                        </div>
+                        <h3>Congratulations</h3>
+                        <p>Celebrate achievements, milestones, and good news with authentic enthusiasm.</p>
+                    </div>
+                    
+                    <div class="use-case-card">
+                        <div class="use-case-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></svg>
+                        </div>
+                        <h3>Encouragement During Difficulties</h3>
+                        <p>Offer support and uplifting words when someone is going through challenges.</p>
+                    </div>
+                    
+                    <div class="use-case-card">
+                        <div class="use-case-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        </div>
+                        <h3>Thank You Message</h3>
+                        <p>Express gratitude with warmth and sincerity that makes people feel appreciated.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works" id="how-it-works" aria-labelledby="how-it-works-heading">
+            <div class="container">
+                <h2 id="how-it-works-heading" class="section-title">How It Works</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number" aria-label="Step 1">1</div>
+                        <h3>Describe</h3>
+                        <p>Tell us about your situation in a few sentences. No need to overthink it.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number" aria-label="Step 2">2</div>
+                        <h3>Customize</h3>
+                        <p>Choose your tone, recipient type, and level of formality.</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number" aria-label="Step 3">3</div>
+                        <h3>Send</h3>
+                        <p>Get 2 perfectly crafted responses instantly. Pick your favorite and go!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta" id="get-started" aria-labelledby="final-cta-heading">
+            <div class="container">
+                <div class="cta-box">
+                    <h2 id="final-cta-heading">Start Navigating Every <span class="gradient-text">Conversation</span> with Confidence</h2>
+                    <p>From tactful declines to heartfelt celebrations—find your perfect words instantly.</p>
+                    <a href="https://app.tactfully.ai" class="cta-button">Try It Free</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Tactfully<span class="gradient-text">AI</span></div>
+                
+                <ul class="footer-links">
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="mailto:hello@tactfully.ai">Contact</a></li>
+                </ul>
+                
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 TactfullyAI. All rights reserved. | <a href="mailto:hello@tactfully.ai">hello@tactfully.ai</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.section-title, .example-demo, .creative-mode-toggle, .prop-card, .use-case-card, .step, .cta-box').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add keyboard navigation support for response cards
+        const responseCards = document.querySelectorAll('.response-card');
+        responseCards.forEach(card => {
+            card.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    card.click();
+                }
+            });
+        });
+
+        // Creative Mode Toggle
+        function toggleCreativeMode() {
+            const creativeExamples = document.getElementById('creativeExamples');
+            const button = event.target;
+            
+            if (creativeExamples.classList.contains('active')) {
+                creativeExamples.classList.remove('active');
+                button.textContent = 'Show Me →';
+            } else {
+                creativeExamples.classList.add('active');
+                button.textContent = 'Hide Creative Mode';
+            }
+        }
+    </script>
+</body>
+</html>
